@@ -1,0 +1,18 @@
+# data & outputs
+data/
+runs/
+outputs/
+*.png
+*.jpg
+!docs/media/**
+# weights (distributed via private release, not git)
+*.pt
+*.pth
+*.onnx
+# python / os
+__pycache__/
+*.pyc
+.venv/
+*_env/
+.DS_Store
+*Zone.Identifier

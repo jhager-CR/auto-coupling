@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<robot name="A_frame_female">
+  <!-- Basis-Link (Root) -->
+  <link name="base_footprint"/>
+
+
+  <!-- A-Frame Collision Link -->
+  <link name="A_Frame_female_collision">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://auto_coupling/meshes/A_Frame_Kat2_65_female_collision_origin.usd" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://auto_coupling/meshes/A_Frame_Kat2_65_female_collision_origin.usd" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint zwischen base_footprint und mainbody -->
+  <joint name="base_to_mainbody" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="A_Frame_female_collision"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+  </joint>
+</robot>

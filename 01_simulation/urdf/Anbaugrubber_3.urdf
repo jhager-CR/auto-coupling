@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<robot name="Anbaugrubber_3">
+  <!-- Basis-Link (Root) -->
+  <link name="base_footprint"/>
+  
+  <!-- Hauptkörper mit USD-Datei -->
+  <link name="mainbody">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://auto_coupling/meshes/anbaugrubber_CADscaled0001.usd" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.7 0 -0.1"/>
+      <geometry>
+        <box size="2 2.7 1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="1"/>
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+  </link>
+
+  <!-- Joint zwischen base_footprint und mainbody -->
+  <joint name="base_to_mainbody" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="mainbody"/>
+    <origin rpy="0 0 0" xyz="0 0 0"/>
+  </joint>
+
+  <!-- A-Frame Collision Link -->
+  <link name="A_Frame_female_collision">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://auto_coupling/meshes/A_Frame_Kat2_65_female_collision_CADscaled0001.usd" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <!-- <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://auto_coupling/meshes/A_Frame_Kat2_65_female_collision_origin.usd" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision> -->
+  </link>
+
+  <joint name="mainbody_to_A_Frame_female" type="fixed">
+    <parent link="mainbody"/>
+    <child link="A_Frame_female_collision"/>
+    <origin rpy="0 0 0" xyz="0.35 0 0.25"/>
+  </joint>
+</robot>

@@ -1,0 +1,5 @@
+path: ./data/Model_Detektor+Poseregressor/MDP1.objcoordinates/YOLO_a_frame_female_objcoordinates(1.0,2.0,1.1,2.1)
+train: images/train
+val: images/val
+nc: 1
+names: ["a_frame_female"]
